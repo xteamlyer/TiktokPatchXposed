@@ -75,19 +75,19 @@ final class PlaybackSpeed {
         try {
             installRemember(loader);
         } catch (Throwable error) {
-            logOnce("remember-install", "remember hooks unavailable: " + error.getClass().getSimpleName());
+            // logOnce("remember-install", "remember hooks unavailable: " + error.getClass().getSimpleName());
         }
         try {
             installMenu(loader);
         } catch (Throwable error) {
-            logOnce("menu-install", "custom menu unavailable: " + error.getClass().getSimpleName());
+            // logOnce("menu-install", "custom menu unavailable: " + error.getClass().getSimpleName());
         }
     }
 
     private static void installRemember(ClassLoader loader) throws Throwable {
         Class<?> aweme = Hooks.findClass(AWEME, loader);
         if (aweme == null) {
-            logOnce("remember-install", "remember hooks unavailable: Aweme missing");
+            // logOnce("remember-install", "remember hooks unavailable: Aweme missing");
             return;
         }
         // All three source literals occur in the same static selection method in 47.1.4.
@@ -97,7 +97,7 @@ final class PlaybackSpeed {
         Set<Method> candidates = matching(loader, selections, true, void.class,
                 float.class, aweme, String.class, String.class);
         if (candidates.size() != 1) {
-            logOnce("remember-install", "remember hooks unavailable: selection anchor missing or ambiguous");
+            // logOnce("remember-install", "remember hooks unavailable: selection anchor missing or ambiguous");
             return;
         }
         Method select = candidates.iterator().next();
@@ -109,7 +109,7 @@ final class PlaybackSpeed {
             if (signature(method, true, boolean.class, aweme)
                     && calls(method).contains(AWEME + "#isCanPlay")) {
                 if (gate != null) {
-                    logOnce("remember-install", "remember hooks unavailable: ambiguous eligibility gate");
+                    // logOnce("remember-install", "remember hooks unavailable: ambiguous eligibility gate");
                     return;
                 }
                 gate = method;
@@ -117,7 +117,7 @@ final class PlaybackSpeed {
             if (signature(method, true, void.class, aweme, String.class)
                     && calls(method).contains(manager.getName() + "#" + select.getName())) {
                 if (restore != null) {
-                    logOnce("remember-install", "remember hooks unavailable: ambiguous restore");
+                    // logOnce("remember-install", "remember hooks unavailable: ambiguous restore");
                     return;
                 }
                 restore = method;
@@ -127,7 +127,7 @@ final class PlaybackSpeed {
         }
         if (gate == null || restore == null || getters.isEmpty()
                 || !calls(restore).contains(manager.getName() + "#" + gate.getName())) {
-            logOnce("remember-install", "remember hooks unavailable: restore, gate or speed getters missing");
+            // logOnce("remember-install", "remember hooks unavailable: restore, gate or speed getters missing");
             return;
         }
         select.setAccessible(true);
@@ -170,7 +170,7 @@ final class PlaybackSpeed {
                 }
             });
         }
-        logOnce("remember-installed", "remember hooks installed; speed readers=" + getters.size());
+        // logOnce("remember-installed", "remember hooks installed; speed readers=" + getters.size());
     }
 
     private static boolean explicitChoice(Object source) {
@@ -193,7 +193,7 @@ final class PlaybackSpeed {
             try {
                 return Boolean.TRUE.equals(gate.invoke(null, aweme));
             } catch (Throwable error) {
-                logOnce("eligibility", "remember skipped: eligibility invocation failed");
+                // logOnce("eligibility", "remember skipped: eligibility invocation failed");
                 return false;
             } finally {
                 CHECKING.remove();
@@ -207,7 +207,7 @@ final class PlaybackSpeed {
                 // The native selection path updates fields, player callbacks and menu state together.
                 select.invoke(null, getSpeed(), aweme, eventType == null ? "" : eventType, "");
             } catch (Throwable error) {
-                logOnce("apply", "remember skipped: native speed application failed");
+                // logOnce("apply", "remember skipped: native speed application failed");
             } finally {
                 APPLYING.remove();
             }
@@ -219,12 +219,12 @@ final class PlaybackSpeed {
         try {
             installInlineMenu(loader);
         } catch (Throwable error) {
-            logOnce("inline-install", "custom inline menu unavailable: " + error.getClass().getSimpleName());
+            // logOnce("inline-install", "custom inline menu unavailable: " + error.getClass().getSimpleName());
         }
         try {
             installSheetMenu(loader);
         } catch (Throwable error) {
-            logOnce("sheet-install", "custom speed sheet unavailable: " + error.getClass().getSimpleName());
+            // logOnce("sheet-install", "custom speed sheet unavailable: " + error.getClass().getSimpleName());
         }
     }
 
@@ -234,7 +234,7 @@ final class PlaybackSpeed {
     private static void installInlineMenu(ClassLoader loader) {
         Class<?> sharePackage = Hooks.findClass("com.ss.android.ugc.aweme.share.base.model.BaseSharePackage", loader);
         if (sharePackage == null) {
-            logOnce("inline-install", "custom inline menu unavailable: BaseSharePackage missing");
+            // logOnce("inline-install", "custom inline menu unavailable: BaseSharePackage missing");
             return;
         }
         Set<Method> providers = new LinkedHashSet<>();
@@ -258,12 +258,12 @@ final class PlaybackSpeed {
             clearInlineSnapshotOnBind(builders);
             hookSpeedList(providers.iterator().next(), "inline", true);
             INLINE_PROVIDER = providers.iterator().next();
-            logOnce("inline-installed", "custom inline menu hook installed");
+            // logOnce("inline-installed", "custom inline menu hook installed");
             return;
         }
         // 48.1.4+ inlines the () -> List provider into a kotlin.Lazy field on the row.
         if (providers.isEmpty() && installInlineLazy(rows)) return;
-        logOnce("inline-install", "custom inline menu unavailable: row list provider missing or ambiguous");
+        // logOnce("inline-install", "custom inline menu unavailable: row list provider missing or ambiguous");
     }
 
     private static List<Method> inlineBuilders(Class<?> row, String listCall) {
@@ -305,7 +305,7 @@ final class PlaybackSpeed {
                     try {
                         Hooks.setExtra(call.thisObject, INLINE_SPEEDS, null);
                     } catch (Throwable error) {
-                        logOnce("inline-bind", "custom inline menu skipped: row binding failed");
+                        // logOnce("inline-bind", "custom inline menu skipped: row binding failed");
                     }
                 }
             });
@@ -340,7 +340,7 @@ final class PlaybackSpeed {
                 }
             }
         });
-        logOnce("inline-installed", "custom inline menu lazy hook installed");
+        // logOnce("inline-installed", "custom inline menu lazy hook installed");
         return true;
     }
 
@@ -366,7 +366,7 @@ final class PlaybackSpeed {
                     });
             slot.field.set(rowInstance, proxy);
         } catch (Throwable error) {
-            logOnce("inline-lazy", "custom inline menu skipped: lazy wrap failed");
+            // logOnce("inline-lazy", "custom inline menu skipped: lazy wrap failed");
         }
     }
 
@@ -449,11 +449,11 @@ final class PlaybackSpeed {
                     true, List.class));
         }
         if (factories.size() != 1) {
-            logOnce("sheet-install", "custom speed sheet unavailable: list factory missing or ambiguous");
+            // logOnce("sheet-install", "custom speed sheet unavailable: list factory missing or ambiguous");
             return;
         }
         hookSpeedList(factories.iterator().next(), "sheet", false);
-        logOnce("sheet-installed", "custom speed sheet hook installed");
+        // logOnce("sheet-installed", "custom speed sheet hook installed");
     }
 
     private static void hookSpeedList(Method provider, String surface, boolean inline) {
@@ -464,7 +464,7 @@ final class PlaybackSpeed {
                     Object replaced = resolveSpeedList(call.thisObject, call.getResult(), surface, inline);
                     if (replaced != null) call.setResult(replaced);
                 } catch (Throwable error) {
-                    logOnce(surface + "-callback", "custom " + surface + " menu skipped: list replacement failed");
+                    // logOnce(surface + "-callback", "custom " + surface + " menu skipped: list replacement failed");
                 }
             }
         });
@@ -555,7 +555,7 @@ final class PlaybackSpeed {
             chosenSpeed = Float.isFinite(value) ? clamp(value) : 1f;
         } catch (Throwable error) {
             chosenSpeed = 1f;
-            logOnce("preferences-read", "saved speed unavailable; using 1x");
+            // logOnce("preferences-read", "saved speed unavailable; using 1x");
         }
     }
 
@@ -564,14 +564,14 @@ final class PlaybackSpeed {
         try {
             Prefs.setPlaybackSpeed(value);
         } catch (Throwable error) {
-            logOnce("preferences-write", "speed persistence unavailable; keeping the in-memory choice");
+            // logOnce("preferences-write", "speed persistence unavailable; keeping the in-memory choice");
         }
     }
 
     private static void logOnce(String key, String message) {
         if (!LOGGED.add(key)) return;
         try {
-            RuntimeLog.log("playback speed: " + message);
+            // RuntimeLog.log("playback speed: " + message);
         } catch (Throwable ignored) { }
     }
 }

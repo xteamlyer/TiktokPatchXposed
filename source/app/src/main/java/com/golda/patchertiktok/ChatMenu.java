@@ -69,7 +69,7 @@ final class ChatMenu {
     static void install(ClassLoader loader) {
         Class<?> press = Hooks.findClass(PRESS, loader);
         if (press == null) {
-            RuntimeLog.log("chat menu unavailable: long-press handler not found");
+            // RuntimeLog.log("chat menu unavailable: long-press handler not found");
             return;
         }
         baseTemplateType = Hooks.findClass(BASE_TEMPLATE, loader);
@@ -103,7 +103,7 @@ final class ChatMenu {
             });
             menus++;
         }
-        RuntimeLog.log("chat menu: binds=" + binds + " mediaBinds=" + mediaBinds + " menus=" + menus);
+        // RuntimeLog.log("chat menu: binds=" + binds + " mediaBinds=" + mediaBinds + " menus=" + menus);
     }
 
     private static int hookStickerSlot(ClassLoader loader) {
@@ -236,7 +236,7 @@ final class ChatMenu {
                     addRows(activity, match, rows);
                     return false;
                 } catch (Throwable error) {
-                    Safe.log("chat menu", error);
+                    // Safe.log("chat menu", error);
                     return true;
                 }
             }

@@ -799,7 +799,7 @@ public final class ModSettingsActivity extends Activity {
             try {
                 items = purge.list();
             } catch (Exception error) {
-                RuntimeLog.log("purge: list failed, " + error);
+                // RuntimeLog.log("purge: list failed, " + error);
                 runOnUiThread(Safe.run("purge", () -> status.setText(I18n.get(S.PURGE_LIST_FAILED))));
                 return;
             }
@@ -833,7 +833,7 @@ public final class ModSettingsActivity extends Activity {
                     }
                 });
             } catch (Exception error) {
-                RuntimeLog.log("purge: stopped, " + error);
+                // RuntimeLog.log("purge: stopped, " + error);
             }
             int done = removed;
             runOnUiThread(Safe.run("purge", () -> {
