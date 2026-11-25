@@ -41,7 +41,7 @@ final class DoubleTapLike {
                 }
             }
         }
-        RuntimeLog.log(coverage.status());
+        // RuntimeLog.log(coverage.status());
     }
 
     /** Landscape support cannot guarantee that a double tap in the main feed is intercepted. */

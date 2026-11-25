@@ -47,10 +47,10 @@ final class AbOverrides {
             Class<?> live = Hooks.findClass(LIVE_SETTINGS, loader);
             if (live != null) liveHooks = hookGetters(live, AbLab.LIVE_PREFIX, true);
         }
-        RuntimeLog.log("A/B overrides: " + VALUES.size() + " mod keys, " + AbLab.overrideCount()
-                + " lab keys, " + hooks + " getters"
-                + (liveHooks > 0 ? " (+" + liveHooks + " live)" : "")
-                + (ab == null ? " (ABManager not found)" : " in " + ab.getName()));
+        // RuntimeLog.log("A/B overrides: " + VALUES.size() + " mod keys, " + AbLab.overrideCount()
+        //         + " lab keys, " + hooks + " getters"
+        //         + (liveHooks > 0 ? " (+" + liveHooks + " live)" : "")
+        //         + (ab == null ? " (ABManager not found)" : " in " + ab.getName()));
     }
 
     private static void collect() {

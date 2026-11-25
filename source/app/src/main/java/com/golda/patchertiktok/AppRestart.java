@@ -44,7 +44,7 @@ final class AppRestart {
         try {
             activity.startActivity(trampoline);
         } catch (RuntimeException error) {
-            RuntimeLog.log("restart trampoline unavailable: " + error.getClass().getSimpleName());
+            // RuntimeLog.log("restart trampoline unavailable: " + error.getClass().getSimpleName());
             return false;
         }
         return new Handler(Looper.getMainLooper()).postDelayed(exit, 150);

@@ -152,12 +152,12 @@ final class RepostCleaner {
                 failures = 0;
                 progress.removed(++done);
             } catch (IOException | InvocationTargetException error) {
-                RuntimeLog.log("repost cleaner: request refused");
+                // RuntimeLog.log("repost cleaner: request refused");
                 if (++failures >= MAX_FAILURES) break;
             }
             if (progress.wanted() && repost != batch.items.get(batch.items.size() - 1)) Thread.sleep(PAUSE_MS);
         }
-        RuntimeLog.log("repost cleaner: removed " + done + " of " + batch.items.size());
+        // RuntimeLog.log("repost cleaner: removed " + done + " of " + batch.items.size());
         return done;
     }
 

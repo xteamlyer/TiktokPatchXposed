@@ -73,8 +73,8 @@ final class ExactTime {
             })) installedHelpers++;
         }
         int feed = installFeed(loader);
-        if (feed == 0) RuntimeLog.log("exact time: feed date unavailable");
-        RuntimeLog.log("exact time: scopes=" + scopes + " helpers=" + installedHelpers + " feed=" + feed);
+        if (feed == 0);
+        // RuntimeLog.log("exact time: scopes=" + scopes + " helpers=" + installedHelpers + " feed=" + feed);
     }
 
     /** Static (long) or (long, Context) -> String methods a screen calls: TikTok's date helpers. */
