@@ -106,7 +106,7 @@ final class AccentColor {
         if (recolor) {
             hooks += Hooks.hookConstructors(android.graphics.ColorMatrixColorFilter.class, MATRIX);
         }
-        RuntimeLog.log("colors: hooks=" + hooks + " accent=" + recolor + " full=" + fullTheme + " amoled=" + amoled);
+        // RuntimeLog.log("colors: hooks=" + hooks + " accent=" + recolor + " full=" + fullTheme + " amoled=" + amoled);
     }
 
     static void installIcons(ClassLoader loader) {
@@ -139,7 +139,7 @@ final class AccentColor {
 
         Class<?> icon = Hooks.findClass(TUX_ICON, loader);
         if (icon == null) {
-            RuntimeLog.log("accent color: picture icons not found");
+            //RuntimeLog.log("accent color: picture icons not found");
             return;
         }
         for (Method method : Reflect.methods(icon)) {
